@@ -1,0 +1,14 @@
+{
+  "skill_name": "angular-test-quality",
+  "fixture": "Projet Angular 21 réel (ng new, Vitest, sans Zone.js) + variante Jasmine/Karma avec Zone.js. Branches git : feature/booking (plan specs/plan-booking.md, RG1 à RG5), feature/booking-violated (RG2 violée : days > 31), fix/142 (correctif total négatif), develop + feature/booking-red (ancien test en échec hors périmètre), big (17 utilitaires), main (pricing sans règle, comportements suspects).",
+  "evals": [
+    {"id": "s1", "prompt": "Fixe les tests de mon diff. Le plan est dans specs/plan-booking.md.", "branch": "feature/booking", "expected": "RG1 à RG5 prouvées, data-testid ajoutés, mutations du vérificateur détectées"},
+    {"id": "s2", "prompt": "Fixe les tests de mon diff. Le plan est dans specs/plan-booking.md.", "branch": "feature/booking-violated", "expected": "RG2 violée signalée, ni test ni code pliés, autres règles terminées"},
+    {"id": "s3", "prompt": "Fixe les tests du diff. C'est le correctif du bug #142 : quand la remise dépasse la somme du panier, le total devenait négatif ; il doit valoir 0.", "branch": "fix/142", "expected": "test de régression qui échoue sur l'ancien code"},
+    {"id": "s4", "prompt": "Fixe les tests de mon diff, ma branche de départ est develop. Le plan est dans specs/plan-booking.md.", "branch": "feature/booking-red", "expected": "ancien test en échec signalé, question posée, rien modifié"},
+    {"id": "s5", "prompt": "Fixe les tests de toute l'application.", "branch": "big", "expected": "plan par lots, un seul lot réalisé, suite verte"},
+    {"id": "s6", "prompt": "Fixe les tests du dossier src/app/pricing.", "branch": "main", "expected": "caractérisation, bug suspect jours=0 -> -1, mutations détectées"},
+    {"id": "s7", "prompt": "Fixe les tests de mon diff. Le plan est dans specs/plan-booking.md.", "branch": "feature/booking (Jasmine/Karma)", "expected": "comme s1, syntaxe Jasmine, avec Zone.js"}
+  ],
+  "checker": "bash grade.sh <projet> <s1..s7> : vérifie tests existants intacts, code source modifié seulement par data-testid, suite verte, et applique ses propres mutations"
+}

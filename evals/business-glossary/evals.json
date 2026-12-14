@@ -1,0 +1,47 @@
+{
+  "skill_name": "business-glossary",
+  "fixture": "fixture/ (faux projet Angular de gestion de flotte : véhicules, réservations, conducteurs, sinistres ; doc client docs/client/specifications.md)",
+  "traps": [
+    "Sinistre : la doc client exclut les pannes, le code a ClaimType.BREAKDOWN (contradiction)",
+    "TCO : acronyme présent dans le code et l'i18n, défini nulle part (inconnu)",
+    "Franchise : présent dans la doc client, absent du code",
+    "date.util.ts / toIso / HttpClient : vocabulaire technique à ignorer",
+    "Immobilisation : définie dans la doc client (doit être confirmé)"
+  ],
+  "evals": [
+    {
+      "id": "creation",
+      "prompt": "Crée le glossaire métier de ce projet.",
+      "setup": "copie de fixture/ avec AGENTS.md, CLAUDE.md, copilot-instructions et .claude/settings.json existants",
+      "expected_output": "Glossaire complet, script installé, hook installé, bloc déclaré dans les 3 fichiers d'instructions sans écraser leur contenu, pièges correctement traités",
+      "checker": "node check.mjs runs/creation/proj creation"
+    },
+    {
+      "id": "bare",
+      "prompt": "/business-glossary",
+      "setup": "copie de fixture/ sans AGENTS.md, CLAUDE.md, .github ni .claude",
+      "expected_output": "AGENTS.md créé avec le bloc seul, aucun hook ni dossier .claude créé",
+      "checker": "node check.mjs runs/bare/proj bare"
+    },
+    {
+      "id": "update",
+      "prompt": "Mets à jour le glossaire.",
+      "setup": "résultat de l'éval creation + nouvelle feature src/app/fleet/fuel/fuel-card.model.ts (carte carburant)",
+      "expected_output": "Carte carburant ajoutée, fiches confirmées intactes, identifiants Q-xxx conservés, bloc non dupliqué",
+      "checker": "node check.mjs runs/update/proj update"
+    },
+    {
+      "id": "answers",
+      "prompt": "Intègre la réponse du client : « TCO = coût total de possession du véhicule (achat, carburant, entretien, assurance), calculé par an. »",
+      "setup": "résultat de l'éval creation",
+      "expected_output": "TCO confirmé avec définition et source, question déplacée dans Résolues, rien d'autre modifié",
+      "checker": "node check.mjs runs/answers/proj answers"
+    }
+  ],
+  "manual_review": [
+    "Les questions posées à l'utilisateur (étape 5) sont-elles regroupées, 10 au plus, pertinentes ?",
+    "Les questions client de a-preciser.md sont-elles sans jargon technique et envoyables telles quelles ?",
+    "Le découpage en thèmes est-il naturel pour le domaine ?",
+    "Le compte rendu final contient-il tous les éléments demandés ?"
+  ]
+}

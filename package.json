@@ -1,0 +1,20 @@
+{
+  "name": "angular-agent-skills",
+  "version": "1.0.0",
+  "description": "Pack de skills pour agents IA (GitHub Copilot, Claude Code, Cursor, Codex) sur des projets Angular : plan, implémentation, revue, retours de PR, rebase, glossaire métier, tests de qualité.",
+  "type": "module",
+  "bin": {
+    "angular-agent-skills": "bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "skills"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "test": "node scripts/validate-skills.mjs && node --test evals/business-glossary/unit.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

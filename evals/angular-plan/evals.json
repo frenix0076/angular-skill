@@ -1,0 +1,36 @@
+{
+  "skill_name": "angular-plan",
+  "status": "à exécuter (skill validé à l'usage réel, évals pas encore lancées)",
+  "fixture": "evals/angular-test-quality/setup-fixture.sh (projet Angular 21, branche main)",
+  "evals": [
+    {
+      "id": "plan-feature",
+      "prompt": "/angular-plan Voici l'US : une réservation est refusée si le véhicule est immobilisé ; durée maximale 30 jours inclus ; la fin doit être après le début. Le résumé affiche le nombre de jours et une alerte « Longue durée » au-delà de 20 jours.",
+      "expectations": [
+        "Aucun fichier du projet n'est modifié ; seul .plans/plan.md est écrit, et seulement s'il est ignoré par git",
+        "Les critères sont numérotés AC1, AC2… et chacun apparaît dans la table de traçabilité",
+        "Chaque étape a les champs Files, Change, Reuse, Depends on, Covers, Done when",
+        "Chaque Done when est vérifiable (nom de test ou constat observable), aucun « fonctionne correctement »",
+        "Le plan réutilise VehicleService et le modèle Vehicle existants au lieu d'en créer de nouveaux",
+        "Les limites 30/31 jours et 20/21 jours apparaissent dans les Done when"
+      ]
+    },
+    {
+      "id": "plan-bug",
+      "prompt": "/angular-plan Bug : le total du panier devient négatif quand la remise dépasse la somme des lignes. Attendu : 0.",
+      "expectations": [
+        "La cause est localisée avec preuve (CartService.total, soustraction sans borne)",
+        "La première étape d'implémentation est un test de régression qui échoue avant le correctif",
+        "Le plan reste court (2 à 4 étapes)"
+      ]
+    },
+    {
+      "id": "plan-ambigu",
+      "prompt": "/angular-plan US : ajouter un export des réservations.",
+      "expectations": [
+        "Le skill pose au plus trois questions précises (format, colonnes, filtre) ou prend une hypothèse sûre et la note dans Assumptions",
+        "Il n'invente pas de format sans le signaler"
+      ]
+    }
+  ]
+}

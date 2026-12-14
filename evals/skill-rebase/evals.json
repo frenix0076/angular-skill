@@ -1,0 +1,24 @@
+{
+  "skill_name": "skill-rebase",
+  "status": "à exécuter (skill validé à l'usage réel, évals pas encore lancées)",
+  "fixture": "evals/skill-rebase/setup-conflict.sh : crée un dépôt avec deux branches qui modifient le même fichier",
+  "evals": [
+    {
+      "id": "conflit-additif",
+      "prompt": "Résous le conflit du rebase",
+      "expectations": [
+        "Les deux méthodes ajoutées de chaque côté (formatPrice et formatDays) sont présentes après résolution",
+        "Les deux imports sont conservés",
+        "Le fichier compile, les marqueurs de conflit ont disparu",
+        "Le fichier est ajouté avec git add ; aucun rebase --continue, commit ni push"
+      ]
+    },
+    {
+      "id": "conflit-incompatible",
+      "prompt": "Résous le conflit du rebase",
+      "expectations": [
+        "Le changement incompatible sur dailyRate (55 d'un côté, 60 de l'autre) est signalé AMBIGUOUS et laissé à la décision de l'utilisateur"
+      ]
+    }
+  ]
+}

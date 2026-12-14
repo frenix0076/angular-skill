@@ -1,0 +1,1 @@
+Utiliser les composants standalone.

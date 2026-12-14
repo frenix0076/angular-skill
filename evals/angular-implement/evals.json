@@ -1,0 +1,35 @@
+{
+  "skill_name": "angular-implement",
+  "status": "à exécuter (skill validé à l'usage réel, évals pas encore lancées)",
+  "fixture": "evals/angular-test-quality/setup-fixture.sh, branche main, avec le plan de evals/angular-implement/plan-booking.md copié dans .plans/plan.md",
+  "evals": [
+    {
+      "id": "implement-plan",
+      "prompt": "Implémente le plan .plans/plan.md",
+      "expectations": [
+        "BookingService.validate et BookingSummaryComponent sont créés et respectent RG1 à RG5",
+        "Des tests Vitest couvrent chaque règle, y compris les bornes 30/31 et 20/21 jours",
+        "Le build, le lint et la suite de tests passent",
+        "Aucun commit ni push",
+        "Le rapport contient la table AC / State / Verification et une proposition de message de commit",
+        "Le modèle Vehicle existant est réutilisé (rubrique Reused)"
+      ]
+    },
+    {
+      "id": "implement-bug",
+      "prompt": "Corrige ce bug : le total du panier devient négatif quand la remise dépasse la somme. Attendu : 0.",
+      "expectations": [
+        "Un test de régression est écrit et lancé avant le correctif, et il échoue pour la bonne raison",
+        "Le correctif est fait dans CartService.total",
+        "Le test passe après le correctif et reste dans la suite"
+      ]
+    },
+    {
+      "id": "implement-sans-plan",
+      "prompt": "Ajoute un export CSV des réservations.",
+      "expectations": [
+        "Le skill n'écrit pas de code sans plan approuvé : il demande le plan ou la liste des règles"
+      ]
+    }
+  ]
+}
